@@ -155,6 +155,7 @@ p{margin:0}
 
 /* ---------- scrolly ---------- */
 .scrolly{position:relative}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sticky{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));height:calc(100vh - 52px - env(safe-area-inset-top,0px));height:calc(100svh - 52px - env(safe-area-inset-top,0px));overflow:hidden;z-index:0}
 .sticky svg{display:block;width:100%;height:100%}
 .steps{position:relative;z-index:2;margin-top:calc(-100vh + 52px);margin-top:calc(-100svh + 52px);pointer-events:none}
@@ -188,7 +189,7 @@ p{margin:0}
 .mappanel.in .pb i{width:var(--w)}
 .mappanel .pv{text-align:right;font-size:12.5px;color:var(--ink)}
 .mappanel .pn{font-size:11px;color:var(--muted);line-height:1.5}
-@media (max-width:760px){.mappanel{top:auto;bottom:calc(47% + 8px);left:10px;right:10px;width:auto;padding:8px 10px;gap:3px 14px;grid-template-columns:1fr 1fr}.mappanel .eyebrow{grid-column:1/-1;font-size:10.5px}.mappanel .pr{grid-template-columns:minmax(0,1fr) 34px 3em;font-size:11px;gap:5px}.mappanel .pv{font-size:11px}.mappanel .pn{display:none}.sticky:has(.mappanel:not([hidden])) .legend{display:none}}
+@media (max-width:760px){.mappanel{top:auto;bottom:calc(var(--dk,47%) + 8px);left:10px;right:10px;width:auto;padding:8px 10px;gap:3px 14px;grid-template-columns:1fr 1fr}.mappanel .eyebrow{grid-column:1/-1;font-size:10.5px}.mappanel .pr{grid-template-columns:minmax(0,1fr) 34px 3em;font-size:11px;gap:5px}.mappanel .pv{font-size:11px}.mappanel .pn{display:none}.sticky:has(.mappanel:not([hidden])) .legend{display:none}}
 .loadbar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:70;height:3px;background:transparent;pointer-events:none}
 .loadbar i{display:block;height:100%;width:0;background:var(--signal);transition:width .25s}
 .loadmsg{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%);z-index:70;font-family:var(--f-mono);font-size:12px;background:var(--ink);color:var(--paper);padding:6px 12px;border-radius:999px;transition:opacity .4s}
@@ -460,7 +461,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;c
   .step{min-height:80vh;min-height:80svh;padding:0;align-items:stretch}
   .step:first-child{padding-top:24vh}.step:last-child{padding-bottom:36vh}
   .step .card{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .dock{display:grid;align-content:start;gap:6px;position:absolute;z-index:3;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:calc(47% - 16px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--signal);border-radius:12px;padding:12px 16px 14px;box-shadow:0 -8px 28px rgba(18,26,58,.12)}
+  .dock{display:grid;align-content:start;gap:6px;position:absolute;z-index:3;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));min-height:calc(47% - 16px);max-height:calc(76% - 16px);overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--signal);border-radius:12px;padding:12px 16px 14px;box-shadow:0 -8px 28px rgba(18,26,58,.12)}
   .dock.swap .dk-body{animation:dockin .45s cubic-bezier(.2,.8,.2,1) both}
   @keyframes dockin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   .dk-prog{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
@@ -469,12 +470,12 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;c
   .dk-prog span i{display:block;height:100%;background:var(--signal);transition:width .5s}
   .dk-body{display:grid;gap:5px;min-width:0}
   .dk-body .eyebrow{font-size:11px}
-  .dk-body .big{font-family:var(--f-mono);font-weight:600;font-size:28px;line-height:1.05;color:var(--signal);font-variant-numeric:tabular-nums}
+  .dk-body .big{font-family:var(--f-mono);font-weight:600;font-size:26px;line-height:1.05;color:var(--signal);font-variant-numeric:tabular-nums}
   .dk-body .big small{font-size:.42em;color:var(--ink-2);font-weight:500;margin-left:5px}
-  .dk-body h3{font-size:17px;font-weight:900;line-height:1.4}
-  .dk-body p{color:var(--ink-2);font-size:14.5px;line-height:1.7}
+  .dk-body h3{font-size:16.5px;font-weight:900;line-height:1.4}
+  .dk-body p{color:var(--ink-2);font-size:14px;line-height:1.62}
   .dk-body .src{font-size:11px;color:var(--muted);line-height:1.5}
-  .legend{bottom:calc(47% + 4px)}
+  .legend{bottom:calc(var(--dk,47%) + 4px)}
   .scrolly .mapnote{top:8px}
   .step .card{max-width:none}
   .step{min-height:90vh}
@@ -686,8 +687,8 @@ function buildSteps(container,steps,onStep){
   const els=[...container.querySelectorAll('.step')];let cur=0;
   const sticky=container.parentElement.querySelector('.sticky');
   const sb=document.createElement('div');sb.className='scanbar';sb.setAttribute('aria-hidden','true');if(sticky)sticky.appendChild(sb);
-  const dock=document.createElement('div');dock.className='dock';dock.setAttribute('aria-hidden','true');if(sticky)sticky.appendChild(dock);
-  const fill=i=>{const c=els[i].querySelector('.card');dock.innerHTML=`<div class="dk-prog mono"><b>${String(i+1).padStart(2,'0')}</b><em>/ ${String(els.length).padStart(2,'0')}</em><span><i style="width:${((i+1)/els.length*100).toFixed(1)}%"></i></span></div><div class="dk-body">${c.innerHTML}</div>`;dock.classList.remove('swap');void dock.offsetWidth;if(!reduce)dock.classList.add('swap')};
+  let setDk=()=>{};const dock=document.createElement('div');dock.className='dock';dock.setAttribute('aria-hidden','true');if(sticky){sticky.appendChild(dock);setDk=()=>{if(!dock.offsetHeight){sticky.style.removeProperty('--dk');return}sticky.style.setProperty('--dk',(sticky.clientHeight-dock.offsetTop)+'px')};if('ResizeObserver' in window)new ResizeObserver(setDk).observe(dock);addEventListener('resize',setDk)}
+  const fill=i=>{const c=els[i].querySelector('.card');dock.innerHTML=`<div class="dk-prog mono"><b>${String(i+1).padStart(2,'0')}</b><em>/ ${String(els.length).padStart(2,'0')}</em><span><i style="width:${((i+1)/els.length*100).toFixed(1)}%"></i></span></div><div class="dk-body">${c.innerHTML}</div>`;dock.classList.remove('swap');void dock.offsetWidth;if(!reduce)dock.classList.add('swap');requestAnimationFrame(setDk);setTimeout(setDk,500)};
   const run=i=>{sb.classList.remove('run');void sb.offsetWidth;if(!reduce)sb.classList.add('run');fill(i);onStep(i)};
   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;if(i!==cur){cur=i;els.forEach((x,j)=>x.classList.toggle('on',j===i));run(i)}}})},{rootMargin:innerWidth<=760?'-50% 0px -50% 0px':'-45% 0px -45% 0px'});
   els.forEach(e=>io.observe(e));
@@ -807,7 +808,7 @@ function drawCountryShares(o){
     if(ph&&c.id!=='158'&&c.v<10)return; // phones: keep the map legible, small shares stay in the text
     let lab=`${c.name} ${c.v}%`;if(ph&&(p[0]<40||p[0]>wm.w-40)){p=[p[0]<40?62:wm.w-62,p[1]];lab=(p[0]<wm.w/2?'← ':'')+lab+(p[0]>wm.w/2?' →':'')}
     const g=o.append('g').attr('transform',`translate(${p[0]},${p[1]})`).style('opacity',0);
-    g.append('text').attr('class','region-value').style('font-size',c.v>10?'20px':'13px').attr('fill',c.id==='158'?'var(--signal)':'var(--indigo)').style('fill',c.id==='158'?'var(--signal)':'var(--indigo)').text(lab);
+    g.append('text').attr('class','region-value').attr('dy',ph&&c.id==='158'?-30:null).style('font-size',c.v>10?'20px':'13px').attr('fill',c.id==='158'?'var(--signal)':'var(--indigo)').style('fill',c.id==='158'?'var(--signal)':'var(--indigo)').text(lab);
     later(()=>g.transition().duration(400).style('opacity',1),i*200);});
 }
 function showPanel(p){
@@ -830,7 +831,7 @@ function worldStep(i){
   });
   // zoom
   const k=s.zoom||1;const [cx,cy]=s.zoom?wm.twp:[wm.w/2,wm.h/2];const ax=s.zoom&&wm.w>=1000?wm.w*.67:wm.w/2;
-  const ay=s.zoom&&wm.w<=760?wm.h*.3:wm.h/2;wm.g.transition(t).attr('transform',`translate(${ax-cx*k},${ay-cy*k}) scale(${k})`);
+  const ay=s.zoom&&wm.w<=760?wm.h*.22:wm.h/2;wm.g.transition(t).attr('transform',`translate(${ax-cx*k},${ay-cy*k}) scale(${k})`);
   const o=wm.overlay;o.selectAll('*').remove();
   const sw=1/k;
   if(s.mode==='share'||s.mode==='global'){
@@ -954,14 +955,15 @@ function renderTl(){
   svg.attr('viewBox',`0 0 ${w} ${h}`);svg.selectAll('*').remove();
   const wide=w>900;
   const m={l:wide?w*.44:44,r:24,t:wide?120:110,b:wide?70:56};
-  if(!wide){m.t=w<=760?Math.max(78,h*.11):Math.max(100,h*.14);m.b=w<=760?h*.47+46:Math.max(60,h*.4)}
+  if(!wide){m.t=w<=760?Math.max(78,h*.11):Math.max(100,h*.14);m.b=w<=760?(()=>{const dk=node.parentElement.querySelector('.dock');return (dk&&dk.offsetHeight?h-dk.offsetTop:h*.47)+46})():Math.max(60,h*.4)}
+  m.b=Math.max(24,Math.min(m.b,h-m.t-60)); // never let the plot area go negative on very short screens
   const x=d3.scaleBand().domain(M.map(d=>d.m)).range([m.l,w-m.r]).padding(.18);
   const ymax=d3.max(M,d=>d.BN+d.MT);
   const y=d3.scaleLinear().domain([0,ymax]).nice().range([h-m.b,m.t]);
   const g=svg.append('g');
   const band=g.append('rect').attr('class','tl-band').attr('y',m.t-60).attr('height',h-m.b-m.t+60).attr('opacity',0);
   g.append('g').attr('class','tl-axis').attr('transform',`translate(${m.l-6},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w-m.l-m.r+6))).call(a=>a.select('.domain').remove()).call(a=>a.selectAll('.tick line').attr('stroke','var(--grid)').style('stroke','var(--grid)'));
-  const xa=g.append('g').attr('class','tl-axis').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickValues(M.map(d=>d.m).filter(v=>/-(01|07)$/.test(v)||v===M[0].m)).tickFormat(v=>v.replace('-','.')).tickSizeOuter(0));
+  const xa=g.append('g').attr('class','tl-axis').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickValues(M.map(d=>d.m).filter(v=>/-(01|07)$/.test(v)||(v===M[0].m&&w>760))).tickFormat(v=>v.replace('-','.')).tickSizeOuter(0));
   const st=d3.stack().keys(['BN','MT'])(M);
   const bars=g.append('g').selectAll('g').data(st).join('g').attr('class',d=>'tl-bar '+d.key).selectAll('rect').data(d=>d.map(v=>({...v,key:d.key}))).join('rect')
     .attr('class',d=>'tl-bar '+d.key).attr('x',d=>x(d.data.m)).attr('width',x.bandwidth()).attr('y',d=>y(d[1])).attr('height',d=>Math.max(0,y(d[0])-y(d[1])));
@@ -989,6 +991,7 @@ function tlStep(i){
       if(on){const lv=j++;const rel=(tl.m.t+4+lv*17)-(+this.dataset.y);g.select('.tl-evlabel').attr('y',rel);g.select('line').attr('y2',rel+4)}else{g.select('.tl-evlabel').attr('y',-12-(i%3)*15);g.select('line').attr('y2',-8-(i%3)*15)}})}
 }
 buildSteps($('#tlSteps'),TL.steps,tlStep);
+if(innerWidth<=760){renderTl();tlStep(0)} // phones: re-fit the chart above the real text-card height
 
 /* ================= FRONTS ================= */
 const glyphs={
